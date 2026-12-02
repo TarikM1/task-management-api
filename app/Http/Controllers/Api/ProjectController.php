@@ -33,4 +33,40 @@ class ProjectController extends Controller
             'projects' => $projects
         ], 200);
     }
+
+    public function show(Request $request, $id)
+    {
+        $project = $request->user()->projects()->findOrFail($id);
+
+        return response()->json([
+            'project' => $project
+        ], 200);
+    }
+
+    public function update(Request $request, $id)
+    {
+        $project = $request->user()->projects()->findOrFail($id);
+
+        $validated = $request->validate([
+        'name' => ['sometimes', 'required', 'string', 'max:255'],
+        'description' => ['sometimes', 'nullable', 'string'],
+        ]);
+
+        $project->update($validated);
+
+        return response()->json([
+            'project' => $project
+        ], 200);
+    }
+
+    public function destroy(Request $request, $id)
+    {
+        $project = $request->user()->projects()->findOrFail($id);
+
+        $project->delete();
+
+        return response()->json([
+        'message' => 'Project deleted successfully',
+        ], 200);
+    }
 }

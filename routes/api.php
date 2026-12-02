@@ -4,6 +4,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\ProjectController;
+use App\Http\Controllers\Api\TaskController;
 
 
 Route::get('/user', function (Request $request) {
@@ -21,3 +22,19 @@ Route::middleware('auth:sanctum')->post('/logout', [AuthController::class, 'logo
 Route::middleware('auth:sanctum')->post('/projects', [ProjectController::class, 'store']);
 
 Route::middleware('auth:sanctum')->get('/projects', [ProjectController::class, 'index']);
+
+Route::middleware('auth:sanctum')->get('/projects/{id}', [ProjectController::class, 'show']);
+
+Route::middleware('auth:sanctum')->patch('/projects/{id}', [ProjectController::class, 'update']);
+
+Route::middleware('auth:sanctum')->delete('/projects/{id}', [ProjectController::class, 'destroy']);
+
+Route::middleware('auth:sanctum')->post('/projects/{projectID}/tasks', [TaskController::class, 'store']);
+
+Route::middleware('auth:sanctum')->get('/projects/{projectID}/tasks', [TaskController::class, 'index']);
+
+Route::middleware('auth:sanctum')->get('/projects/{projectID}/tasks/{taskID}', [TaskController::class, 'show']);
+
+Route::middleware('auth:sanctum')->patch('/projects/{projectID}/tasks/{taskID}', [TaskController::class, 'update']);
+
+Route::middleware('auth:sanctum')->delete('/projects/{projectID}/tasks/{taskID}', [TaskController::class, 'destroy']);
